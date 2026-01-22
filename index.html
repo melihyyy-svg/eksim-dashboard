@@ -966,13 +966,15 @@
                 else katMaliyet.mesleki += item.maliyet;
             });
 
-            const total = katMaliyet.mesleki + katMaliyet.liderlik + katMaliyet.genc || 1;
-            const pMesleki = (katMaliyet.mesleki / total * 100);
-            const pLiderlik = (katMaliyet.liderlik / total * 100);
-            const pGenc = (katMaliyet.genc / total * 100);
+            const total = katMaliyet.mesleki + katMaliyet.liderlik + katMaliyet.genc;
+            const totalForCalc = total || 1;
+            const pMesleki = (katMaliyet.mesleki / totalForCalc * 100);
+            const pLiderlik = (katMaliyet.liderlik / totalForCalc * 100);
+            const pGenc = (katMaliyet.genc / totalForCalc * 100);
 
-            document.getElementById('donut-chart').style.background = 
-                `conic-gradient(#3b82f6 0% ${pMesleki}%, #8b5cf6 ${pMesleki}% ${pMesleki + pLiderlik}%, #10b981 ${pMesleki + pLiderlik}% 100%)`;
+            document.getElementById('donut-chart').style.background = total > 0 ?
+                `conic-gradient(#3b82f6 0% ${pMesleki}%, #8b5cf6 ${pMesleki}% ${pMesleki + pLiderlik}%, #10b981 ${pMesleki + pLiderlik}% 100%)` :
+                '#1e293b';
             
             document.getElementById('donut-total').textContent = formatMoney(total);
 
